@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blog — Rocket Funding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+/* === ROCKET FUNDING — paste-ready single style block === */
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+:root{
+  --bg:#f6f3ec; --paper:#fbf8f1; --bg-alt:#efe9dc;
+  --ink:#0c0c0e; --ink-2:#2a2a2e; --mute:#6b6a64;
+  --line:#d9d2bf; --line-2:#bdb39a;
+  --gold:#b58a3a; --star:#c9a96a; --green:#3a6b3a;
+  --radius:14px; --radius-lg:22px; --maxw:1180px;
+}
+body{
+  font-family:"Geist","Helvetica Neue",Helvetica,Arial,sans-serif;
+  background:var(--bg); color:var(--ink);
+  -webkit-font-smoothing:antialiased; font-weight:400; line-height:1.55;
+  font-size:17px;
+}
+.serif{font-family:"Instrument Serif","Times New Roman",Times,serif; font-weight:400; letter-spacing:-0.01em}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px}
+a{color:inherit; text-decoration:none}
+img{max-width:100%; display:block}
+button{font:inherit; cursor:pointer; border:0; background:none; color:inherit}
+
+/* ---------- nav ---------- */
+.nav{position:sticky; top:0; z-index:20; background:rgba(246,243,236,.85); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+.nav-inner{display:flex; align-items:center; justify-content:space-between; padding:18px 28px; max-width:var(--maxw); margin:0 auto; gap:24px}
+.logo{display:flex; align-items:center; gap:10px; font-weight:600; letter-spacing:-.01em; font-size:18px}
+.logo-mark{width:30px; height:30px; display:grid; place-items:center; background:var(--ink); border-radius:50%; color:var(--paper)}
+.logo-mark svg{width:16px; height:16px}
+.nav-links{display:flex; gap:28px; align-items:center; font-size:14.5px; color:var(--ink-2)}
+.nav-links a{position:relative; padding:6px 0}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a.cur::after{content:""; position:absolute; left:0; right:0; bottom:-2px; height:1px; background:var(--ink)}
+.nav-cta{display:inline-flex; align-items:center; gap:8px; padding:10px 16px; background:var(--ink); color:var(--paper); border-radius:999px; font-size:14px; font-weight:500}
+.nav-cta:hover{background:#222}
+.nav-mobile-toggle{display:none}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex; align-items:center; gap:10px; padding:14px 22px; border-radius:999px; font-weight:500; font-size:15.5px; transition:transform .15s ease, background .2s ease}
+.btn-primary{background:var(--ink); color:var(--paper)}
+.btn-primary:hover{background:#1c1c20; transform:translateY(-1px)}
+.btn-ghost{background:transparent; color:var(--ink); border:1px solid var(--line-2)}
+.btn-ghost:hover{background:var(--paper)}
+.btn .arr{display:inline-block; transition:transform .2s ease}
+.btn:hover .arr{transform:translateX(3px)}
+
+/* ---------- hero ---------- */
+.hero{position:relative; overflow:hidden; padding:96px 0 80px; text-align:center}
+.hero::before{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(circle at 12% 22%, rgba(201,169,106,.18) 0 1.2px, transparent 1.6px),
+    radial-gradient(circle at 88% 30%, rgba(201,169,106,.22) 0 1.4px, transparent 1.8px),
+    radial-gradient(circle at 22% 78%, rgba(201,169,106,.16) 0 1.2px, transparent 1.6px),
+    radial-gradient(circle at 72% 64%, rgba(201,169,106,.20) 0 1.6px, transparent 2px),
+    radial-gradient(circle at 50% 14%, rgba(12,12,14,.10) 0 1px, transparent 1.4px),
+    radial-gradient(circle at 38% 48%, rgba(12,12,14,.08) 0 1px, transparent 1.4px),
+    radial-gradient(circle at 64% 88%, rgba(12,12,14,.10) 0 1px, transparent 1.4px);
+}
+.eyebrow{display:inline-flex; align-items:center; gap:10px; padding:6px 14px 6px 10px; border:1px solid var(--line-2); border-radius:999px; font-size:13px; color:var(--ink-2); background:var(--paper); margin-bottom:28px; position:relative; z-index:1}
+.eyebrow .dot{width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 0 4px rgba(58,107,58,.15)}
+.hero h1{
+  font-family:"Instrument Serif",serif; font-weight:400;
+  font-size:clamp(44px,7.2vw,92px); line-height:1.02; letter-spacing:-0.02em;
+  margin:0 auto 22px; max-width:14ch; position:relative; z-index:1;
+}
+.hero h1 em{font-style:italic; color:var(--gold)}
+.hero p.lede{color:var(--ink-2); font-size:clamp(17px,1.6vw,20px); max-width:58ch; margin:0 auto 36px; position:relative; z-index:1}
+.hero-ctas{display:inline-flex; gap:12px; flex-wrap:wrap; justify-content:center; position:relative; z-index:1}
+.hero-meta{margin-top:36px; display:inline-flex; align-items:center; gap:18px; color:var(--mute); font-size:13.5px; position:relative; z-index:1}
+.hero-meta span{display:inline-flex; align-items:center; gap:8px}
+.hero-meta svg{width:14px; height:14px}
+
+/* tiny rocket trail visual */
+.trail{position:relative; z-index:1; margin:56px auto 0; width:min(900px,92%); aspect-ratio:16/5; border-radius:var(--radius-lg); background:var(--paper); border:1px solid var(--line); overflow:hidden; display:flex; align-items:center; justify-content:space-between; padding:24px 32px}
+.trail-rocket{display:flex; align-items:center; gap:16px}
+.trail-rocket .rk{width:54px; height:54px; border-radius:50%; background:var(--ink); display:grid; place-items:center; color:var(--paper)}
+.trail-rocket .rk svg{width:24px; height:24px}
+.trail-rocket .lbl{font-family:"Instrument Serif",serif; font-size:24px}
+.trail-rocket .lbl small{display:block; font-family:"Geist",sans-serif; font-size:12px; color:var(--mute); letter-spacing:.08em; text-transform:uppercase}
+.trail-line{flex:1; height:1px; background:linear-gradient(to right, var(--line-2), transparent); margin:0 24px; position:relative}
+.trail-line::before{content:""; position:absolute; left:0; top:50%; width:60%; height:1px; background:repeating-linear-gradient(to right, var(--ink) 0 6px, transparent 6px 12px)}
+.trail-num{text-align:right}
+.trail-num b{font-family:"Instrument Serif",serif; font-size:34px; display:block; line-height:1}
+.trail-num small{color:var(--mute); font-size:12px; letter-spacing:.08em; text-transform:uppercase}
+
+/* ---------- section base ---------- */
+section{padding:96px 0}
+.section-head{max-width:760px; margin:0 0 56px}
+.section-head .tag{font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--mute); margin-bottom:14px}
+.section-head h2{font-family:"Instrument Serif",serif; font-weight:400; font-size:clamp(34px,4.6vw,56px); line-height:1.06; letter-spacing:-0.015em; margin:0 0 16px}
+.section-head h2 em{font-style:italic; color:var(--gold)}
+.section-head p{color:var(--ink-2); font-size:18px; max-width:60ch; margin:0}
+
+/* ---------- what we do tiles ---------- */
+.tiles{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+.tile{background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-lg); padding:32px; position:relative; overflow:hidden; transition:transform .25s ease, border-color .25s ease}
+.tile:hover{transform:translateY(-3px); border-color:var(--line-2)}
+.tile .icon{width:46px; height:46px; border-radius:12px; background:var(--bg-alt); display:grid; place-items:center; margin-bottom:24px; color:var(--ink)}
+.tile .icon svg{width:22px; height:22px}
+.tile h3{font-family:"Instrument Serif",serif; font-weight:400; font-size:28px; margin:0 0 10px; letter-spacing:-0.01em}
+.tile p{color:var(--ink-2); font-size:15.5px; margin:0 0 22px}
+.tile .row{display:flex; align-items:center; justify-content:space-between; font-size:14px; color:var(--mute); padding-top:16px; border-top:1px dashed var(--line-2)}
+.tile .row b{color:var(--ink); font-weight:500}
+.tile .more{display:inline-flex; align-items:center; gap:6px; margin-top:24px; font-size:14.5px; font-weight:500}
+
+/* ---------- numbers strip ---------- */
+.numbers{background:var(--ink); color:var(--paper); padding:72px 0; position:relative; overflow:hidden}
+.numbers::before{
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.5;
+  background:
+    radial-gradient(circle at 8% 30%, rgba(255,255,255,.5) 0 .8px, transparent 1.4px),
+    radial-gradient(circle at 28% 70%, rgba(255,255,255,.4) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 52% 22%, rgba(255,255,255,.5) 0 .8px, transparent 1.4px),
+    radial-gradient(circle at 78% 58%, rgba(255,255,255,.4) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 92% 18%, rgba(255,255,255,.45) 0 .9px, transparent 1.4px),
+    radial-gradient(circle at 16% 84%, rgba(201,169,106,.5) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 64% 86%, rgba(201,169,106,.45) 0 .9px, transparent 1.5px);
+}
+.numbers-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:32px; position:relative; z-index:1}
+.stat b{font-family:"Instrument Serif",serif; font-weight:400; font-size:clamp(40px,5vw,62px); display:block; line-height:1; letter-spacing:-0.01em}
+.stat span{display:block; margin-top:10px; color:#c9c4b5; font-size:14px}
+
+/* ---------- how it works ---------- */
+.steps{display:grid; grid-template-columns:repeat(3,1fr); gap:0; border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+.step{padding:40px 28px; border-right:1px solid var(--line); position:relative}
+.step:last-child{border-right:0}
+.step .n{font-family:"Instrument Serif",serif; font-size:48px; color:var(--gold); line-height:1; margin-bottom:18px}
+.step h4{font-family:"Instrument Serif",serif; font-weight:400; font-size:24px; margin:0 0 8px}
+.step p{color:var(--ink-2); margin:0; font-size:15.5px}
+
+/* ---------- testimonials ---------- */
+.bg-paper{background:var(--paper)}
+.tq{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+.quote{background:var(--bg); border:1px solid var(--line); border-radius:var(--radius-lg); padding:30px}
+.quote .stars{color:var(--gold); letter-spacing:2px; font-size:14px; margin-bottom:14px}
+.quote p{font-family:"Instrument Serif",serif; font-size:22px; line-height:1.32; margin:0 0 22px; letter-spacing:-0.005em}
+.quote .who{display:flex; align-items:center; gap:12px}
+.quote .av{width:38px; height:38px; border-radius:50%; background:var(--bg-alt); display:grid; place-items:center; font-weight:500; font-size:13px; color:var(--ink-2)}
+.quote .who b{display:block; font-weight:500; font-size:14.5px}
+.quote .who small{color:var(--mute); font-size:13px}
+
+/* ---------- industries ---------- */
+.inds{display:grid; grid-template-columns:repeat(6,1fr); gap:10px}
+.ind{aspect-ratio:1/1; background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); display:grid; place-items:center; text-align:center; padding:14px; font-size:13.5px; color:var(--ink-2); transition:background .2s, border-color .2s}
+.ind:hover{background:var(--bg-alt); border-color:var(--line-2)}
+.ind svg{width:24px; height:24px; margin-bottom:10px; color:var(--ink)}
+
+/* ---------- CTA ---------- */
+.cta{background:var(--ink); color:var(--paper); border-radius:var(--radius-lg); padding:72px 56px; text-align:center; position:relative; overflow:hidden}
+.cta::before{
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.6;
+  background:
+    radial-gradient(circle at 10% 30%, rgba(255,255,255,.4) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 80% 20%, rgba(201,169,106,.6) 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 30% 80%, rgba(255,255,255,.35) 0 .9px, transparent 1.4px),
+    radial-gradient(circle at 70% 70%, rgba(255,255,255,.4) 0 1px, transparent 1.5px);
+}
+.cta h2{font-family:"Instrument Serif",serif; font-weight:400; font-size:clamp(36px,5vw,60px); line-height:1.05; margin:0 auto 18px; max-width:18ch; position:relative; z-index:1}
+.cta p{color:#c9c4b5; font-size:17px; max-width:54ch; margin:0 auto 30px; position:relative; z-index:1}
+.cta .btn-primary{background:var(--paper); color:var(--ink); position:relative; z-index:1}
+.cta .btn-primary:hover{background:#fff}
+.cta .btn-ghost{color:var(--paper); border-color:rgba(255,255,255,.3); position:relative; z-index:1}
+.cta .btn-ghost:hover{background:rgba(255,255,255,.06)}
+
+/* ---------- footer ---------- */
+footer{padding:64px 0 32px; border-top:1px solid var(--line); background:var(--bg)}
+.foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:36px; margin-bottom:48px}
+.foot-grid h5{font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--mute); margin:0 0 16px; font-weight:500}
+.foot-grid ul{list-style:none; padding:0; margin:0; display:grid; gap:10px; font-size:14.5px; color:var(--ink-2)}
+.foot-grid a:hover{color:var(--ink)}
+.foot-about p{color:var(--ink-2); font-size:14.5px; margin:14px 0 0; max-width:38ch}
+.foot-bottom{display:flex; justify-content:space-between; align-items:center; padding-top:24px; border-top:1px solid var(--line); color:var(--mute); font-size:13px}
+.foot-bottom .links{display:flex; gap:20px}
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px){
+  .nav-links{display:none}
+  .tiles, .tq, .numbers-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .step{border-right:0; border-bottom:1px solid var(--line)}
+  .inds{grid-template-columns:repeat(3,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr; gap:32px}
+  .cta{padding:48px 28px}
+  section{padding:64px 0}
+  .hero{padding:56px 0 48px}
+  .trail{flex-direction:column; gap:18px; align-items:flex-start}
+  .trail-line{display:none}
+}
+
+
+.featured{display:grid; grid-template-columns:1.4fr 1fr; gap:36px; align-items:stretch; background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-lg); overflow:hidden}
+.featured .img{background:linear-gradient(135deg, var(--bg-alt), var(--paper)); position:relative; min-height:380px; overflow:hidden}
+.featured .img::before{
+  content:""; position:absolute; inset:0;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(201,169,106,.4) 0 1.4px, transparent 2px),
+    radial-gradient(circle at 60% 60%, rgba(12,12,14,.18) 0 1.2px, transparent 1.6px),
+    radial-gradient(circle at 75% 20%, rgba(201,169,106,.5) 0 1.4px, transparent 2px),
+    radial-gradient(circle at 40% 80%, rgba(12,12,14,.15) 0 1.2px, transparent 1.6px);
+}
+.featured .img::after{
+  content:"FEATURED IMAGE"; position:absolute; bottom:16px; left:16px; font-family:monospace; font-size:11px; color:var(--mute); letter-spacing:.1em; opacity:.55;
+}
+.featured .body{padding:48px}
+.featured .tag{font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--mute); margin-bottom:14px}
+.featured h3{font-family:"Instrument Serif",serif; font-weight:400; font-size:clamp(28px,3.4vw,42px); line-height:1.1; margin:0 0 16px; letter-spacing:-0.01em}
+.featured p{color:var(--ink-2); font-size:16px; margin:0 0 22px; max-width:48ch}
+.featured .meta{display:flex; gap:14px; align-items:center; color:var(--mute); font-size:13px}
+.posts{display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
+.post{background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-lg); overflow:hidden; transition:transform .25s, border-color .25s; display:flex; flex-direction:column}
+.post:hover{transform:translateY(-3px); border-color:var(--line-2)}
+.post .img{aspect-ratio:5/3; background:var(--bg-alt); position:relative; overflow:hidden}
+.post .img::before{
+  content:""; position:absolute; inset:0;
+  background:
+    radial-gradient(circle at 25% 40%, rgba(201,169,106,.3) 0 1.2px, transparent 1.6px),
+    radial-gradient(circle at 70% 30%, rgba(12,12,14,.15) 0 1px, transparent 1.4px),
+    radial-gradient(circle at 50% 75%, rgba(201,169,106,.35) 0 1.2px, transparent 1.6px);
+}
+.post .img::after{
+  content:"COVER"; position:absolute; bottom:10px; left:12px; font-family:monospace; font-size:10px; color:var(--mute); letter-spacing:.1em; opacity:.55;
+}
+.post .body{padding:24px; flex:1; display:flex; flex-direction:column}
+.post .tag{font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); margin-bottom:10px}
+.post h4{font-family:"Instrument Serif",serif; font-weight:400; font-size:24px; line-height:1.15; letter-spacing:-0.005em; margin:0 0 10px}
+.post p{color:var(--ink-2); font-size:14.5px; margin:0 0 18px; flex:1}
+.post .meta{color:var(--mute); font-size:13px; padding-top:14px; border-top:1px dashed var(--line-2)}
+.filter-row{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:32px}
+.chip{padding:8px 16px; border-radius:999px; background:var(--paper); border:1px solid var(--line); font-size:13.5px; color:var(--ink-2); cursor:pointer; transition:all .15s}
+.chip:hover{border-color:var(--line-2)}
+.chip.cur{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+@media (max-width:900px){.featured{grid-template-columns:1fr}.featured .body{padding:32px}.featured .img{min-height:200px}.posts{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<!-- ============== NAV ============== -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="index.html" aria-label="Rocket Funding home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2.5c3.5 3 5 6.5 5 10v5l-2.5 2-2.5-2-2.5 2L7 17.5v-5c0-3.5 1.5-7 5-10z"/>
+          <circle cx="12" cy="10" r="1.6"/>
+          <path d="M8.5 18 6 21M15.5 18 18 21M12 19v3"/>
+        </svg>
+      </span>
+      <span>Rocket Funding</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html" >Home</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="products.html">Products</a>
+      <a href="about.html">About</a>
+      <a href="partners.html">Partners</a>
+      <a href="blog.html" class="cur">Blog</a>
+    </nav>
+    <a class="nav-cta" href="apply.html">Apply <span aria-hidden="true">→</span></a>
+  </div>
+</header>
+
+<section class="hero" style="padding:80px 0 40px">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span> The Rocket Funding journal</span>
+    <h1>Plain‑English writing on <em>capital</em>, credit, and Main Street.</h1>
+    <p class="lede">Notes from our advisors on how small business financing actually works — the parts banks don't explain and the parts brokers don't want you to ask about.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="filter-row">
+      <span class="chip cur">All</span>
+      <span class="chip">SBA</span>
+      <span class="chip">Personal loans</span>
+      <span class="chip">Working capital</span>
+      <span class="chip">Credit</span>
+      <span class="chip">Owner stories</span>
+    </div>
+
+    <article class="featured">
+      <div class="img"></div>
+      <div class="body">
+        <div class="tag">SBA · 8 min read</div>
+        <h3>The honest SBA timeline — what 47 days actually looks like.</h3>
+        <p>SBA loans get a reputation for being slow. Some of that reputation is earned. A lot of it is just nobody walking the owner through what's happening week by week. Here's the calendar from intro call to funded.</p>
+        <div class="meta">
+          <span>By Daniela R.</span><span aria-hidden="true">·</span><span>May 12, 2026</span>
+        </div>
+      </div>
+    </article>
+
+    <div class="posts" style="margin-top:32px">
+      <article class="post">
+        <div class="img"></div>
+        <div class="body">
+          <div class="tag">Personal loans · 4 min</div>
+          <h4>When a personal loan beats a business loan (and when it doesn't).</h4>
+          <p>For owners with strong personal credit and a young business, the math sometimes flips. Here's how we think about it.</p>
+          <div class="meta">May 6, 2026 · Marcus K.</div>
+        </div>
+      </article>
+      <article class="post">
+        <div class="img"></div>
+        <div class="body">
+          <div class="tag">Working capital · 5 min</div>
+          <h4>Factor rates, decoded — what your daily payment really costs.</h4>
+          <p>A 1.28 factor rate isn't a 28% APR. It's often closer to 50–60% annualized. Here's how to do the math in your head.</p>
+          <div class="meta">Apr 28, 2026 · Priya A.</div>
+        </div>
+      </article>
+      <article class="post">
+        <div class="img"></div>
+        <div class="body">
+          <div class="tag">Credit · 6 min</div>
+          <h4>Five things that quietly tank your business credit score.</h4>
+          <p>Most owners don't realize they're doing them. Most of them are easy to fix in 90 days.</p>
+          <div class="meta">Apr 20, 2026 · Daniela R.</div>
+        </div>
+      </article>
+      <article class="post">
+        <div class="img"></div>
+        <div class="body">
+          <div class="tag">Owner stories · 7 min</div>
+          <h4>How a Phoenix bakery used an SBA 7(a) to buy the building next door.</h4>
+          <p>A walkthrough of the deal that paid off the landlord and doubled the kitchen.</p>
+          <div class="meta">Apr 14, 2026 · Theo B.</div>
+        </div>
+      </article>
+      <article class="post">
+        <div class="img"></div>
+        <div class="body">
+          <div class="tag">SBA · 5 min</div>
+          <h4>SBA 7(a) vs. 504 — picking the right one in two questions.</h4>
+          <p>It's almost always one or the other. The choice usually comes down to whether real estate is in the deal.</p>
+          <div class="meta">Apr 6, 2026 · Marcus K.</div>
+        </div>
+      </article>
+      <article class="post">
+        <div class="img"></div>
+        <div class="body">
+          <div class="tag">Working capital · 4 min</div>
+          <h4>The 30‑second cash‑flow check we run before pitching a line.</h4>
+          <p>Three ratios, ninety seconds. Saves owners from borrowing into a problem instead of out of one.</p>
+          <div class="meta">Mar 28, 2026 · Priya A.</div>
+        </div>
+      </article>
+    </div>
+
+    <div style="text-align:center; margin-top:48px">
+      <a class="btn btn-ghost" href="#">Load more posts</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta">
+      <h2>Get the journal in your inbox.</h2>
+      <p>One short note every other week. No spam, no upsells, unsubscribe anytime.</p>
+      <form onsubmit="event.preventDefault(); alert('Connect this to your GHL mailing list.')" style="display:inline-flex; gap:10px; flex-wrap:wrap; justify-content:center; position:relative; z-index:1">
+        <input type="email" required placeholder="you@yourshop.com" style="padding:14px 18px; border-radius:999px; border:1px solid rgba(255,255,255,.3); background:rgba(255,255,255,.06); color:var(--paper); font:inherit; min-width:280px; outline:none">
+        <button type="submit" class="btn btn-primary">Subscribe <span class="arr">→</span></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============== FOOTER ============== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <a class="logo" href="index.html">
+          <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c3.5 3 5 6.5 5 10v5l-2.5 2-2.5-2-2.5 2L7 17.5v-5c0-3.5 1.5-7 5-10z"/><circle cx="12" cy="10" r="1.6"/><path d="M8.5 18 6 21M15.5 18 18 21M12 19v3"/></svg></span>
+          <span>Rocket Funding</span>
+        </a>
+        <p>Capital, advice, and a little momentum for the businesses that make Main Street go.</p>
+      </div>
+      <div>
+        <h5>Products</h5>
+        <ul>
+          <li><a href="products.html#personal">Personal loans</a></li>
+          <li><a href="products.html#sba">SBA loans</a></li>
+          <li><a href="products.html#capital">Working capital</a></li>
+          <li><a href="products.html">All products</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="testimonials.html">Testimonials</a></li>
+          <li><a href="partners.html">Partners</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Support</h5>
+        <ul>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="how-it-works.html">How it works</a></li>
+          <li><a href="apply.html">Apply</a></li>
+          <li><a href="apply.html#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Rocket Funding. All rights reserved.</span>
+      <div class="links">
+        <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Disclosures</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
